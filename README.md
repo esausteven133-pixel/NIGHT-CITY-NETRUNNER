@@ -130,7 +130,7 @@ NIGHT-CITY-NETRUNNER/
 
 ## 👤 Autor
 
-Desarrollado por **[@esausteven133-pixel](https://github.com/esausteven133-pixel)** como proyecto académico de **Ingeniería de Prompts**.
+Desarrollado por **[@esausteven133-pixel](https://github.com/esausteven133-pixel)**, **[@SAXSam99](https://github.com/SAXSam99)**, como proyecto académico de **Ingeniería de Ciencia de Datos e Inteligencia Artificial UPQ**.
 
 ---
 
