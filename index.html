@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIGHT CITY // NETRUNNER OS v1.0.0 — FINAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- BOOT OVERLAY -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-box">
+      <div class="boot-header">ARASAKA-NULL // CUSTOM FIRMWARELOADER v1.0.0 [ETAPAS 1-10]</div>
+      <pre id="boot-log" class="boot-log"></pre>
+      <div class="boot-bar-wrap">
+        <div id="boot-bar" class="boot-bar"></div>
+      </div>
+      <button id="skip-boot-btn" class="cyber-btn cyber-btn-sm">OMITIR SECUENCIA [ESC]</button>
+    </div>
+  </div>
+
+  <!-- MAIN OS SHELL -->
+  <div class="os-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-badge">NET_OS // 2077</div>
+        <div>
+          <h1 class="brand-title glitch-text" data-text="NIGHT CITY // NETRUNNER">NIGHT CITY <span>//</span> NETRUNNER</h1>
+          <div class="brand-sub">VERSIÓN FINAL v1.0.0 • ANIMACIONES FX + SUITE QA INTEGRADA</div>
+        </div>
+      </div>
+
+      <div class="hud-telemetry">
+        <div class="telemetry-card">
+          <span class="t-label">OPERADOR</span>
+          <div class="alias-row">
+            <input id="netrunner-alias" type="text" maxlength="18" value="V // NETRUNNER" aria-label="Alias del Netrunner" />
+          </div>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">NIVEL / STREET CRED</span>
+          <div class="t-value cyan" id="hud-level">LVL 01 • SC 10</div>
+          <div class="mini-progress"><div id="hud-xp-bar" style="width: 20%"></div></div>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">FONDOS DISPONIBLES</span>
+          <div class="t-value yellow" id="hud-eddies">€$ 4,500</div>
+        </div>
+        <div class="telemetry-card">
+          <span class="t-label">CYBERDECK RAM</span>
+          <div class="t-value green" id="hud-ram">16 / 16 GB</div>
+        </div>
+      </div>
+
+      <div class="system-controls">
+        <button id="btn-fx-toggle" class="cyber-btn cyber-btn-sm cyan-outline active" title="Activar/Reducir efectos visuales CRT y glitch">
+          ⚡ FX: ON
+        </button>
+        <button id="btn-audio-toggle" class="cyber-btn cyber-btn-sm active" title="Activar/Silenciar audio sintetizado">
+          🔊 SFX: ON
+        </button>
+        <input id="audio-volume" type="range" min="0" max="100" value="45" title="Volumen del sintetizador" />
+        <button id="btn-run-qa" class="cyber-btn cyber-btn-sm cyan-outline" title="Ejecutar pruebas de integridad y misiones">
+          🧪 QA TEST
+        </button>
+        <button id="btn-export-json" class="cyber-btn cyber-btn-sm cyan-outline" title="Exportar respaldo JSON">
+          ⬇ JSON
+        </button>
+        <label class="cyber-btn cyber-btn-sm cyan-outline file-label" title="Importar respaldo JSON">
+          ⬆ JSON
+          <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+        </label>
+        <button id="btn-reset-save" class="cyber-btn cyber-btn-sm danger-outline" title="Restablecer datos de fábrica">
+          ↺ RESET
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="nav-dock">
+        <div class="nav-section-title">MÓDULOS DEL SISTEMA</div>
+        <nav class="nav-list" role="tablist">
+          <button class="nav-btn active" data-tab="dashboard">
+            <span class="nav-code">01</span>
+            <span class="nav-text">DASHBOARD</span>
+          </button>
+          <button class="nav-btn" data-tab="terminal">
+            <span class="nav-code">02</span>
+            <span class="nav-text">TERMINAL</span>
+          </button>
+          <button class="nav-btn" data-tab="contracts">
+            <span class="nav-code">03</span>
+            <span class="nav-text">CONTRATOS</span>
+            <span class="nav-pill" id="badge-contracts">0</span>
+          </button>
+          <button class="nav-btn" data-tab="cyberware">
+            <span class="nav-code">04</span>
+            <span class="nav-text">CYBERWARE</span>
+          </button>
+          <button class="nav-btn" data-tab="database">
+            <span class="nav-code">05</span>
+            <span class="nav-text">BASE DE DATOS</span>
+          </button>
+          <button class="nav-btn" data-tab="map">
+            <span class="nav-code">06</span>
+            <span class="nav-text">MAPA TÁCTICO</span>
+          </button>
+          <button class="nav-btn highlight-breach" data-tab="breach">
+            <span class="nav-code">07</span>
+            <span class="nav-text">BREACH PROTOCOL</span>
+          </button>
+        </nav>
+
+        <div class="quick-stats-panel">
+          <div class="nav-section-title">ATRIBUTOS NEURONALES</div>
+          <div class="stat-row">
+            <span>HACKING</span>
+            <span id="stat-val-hacking" class="cyan">25</span>
+          </div>
+          <div class="stat-bar"><div id="stat-bar-hacking" class="fill-cyan" style="width: 25%"></div></div>
+
+          <div class="stat-row">
+            <span>SIGILO</span>
+            <span id="stat-val-stealth" class="green">20</span>
+          </div>
+          <div class="stat-bar"><div id="stat-bar-stealth" class="fill-green" style="width: 20%"></div></div>
+
+          <div class="stat-row">
+            <span>REFLEJOS</span>
+            <span id="stat-val-reflexes" class="yellow">18</span>
+          </div>
+          <div class="stat-bar"><div id="stat-bar-reflexes" class="fill-yellow" style="width: 18%"></div></div>
+
+          <div class="stat-row">
+            <span>BLINDAJE</span>
+            <span id="stat-val-armor" class="red">15</span>
+          </div>
+          <div class="stat-bar"><div id="stat-bar-armor" class="fill-red" style="width: 15%"></div></div>
+        </div>
+
+        <div class="clock-box">
+          <div class="clock-label">HORA LOCAL // NIGHT CITY</div>
+          <div id="nc-clock" class="clock-time">23:42:00</div>
+          <div class="clock-status">ICE FIREWALL: <span class="green">ACTIVO</span></div>
+        </div>
+      </aside>
+
+      <!-- DYNAMIC VIEWPORT -->
+      <main class="viewport">
+        <!-- TAB 01: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="panel-header">
+            <div>
+              <h2>01 // CENTRO DE MANDO NETRUNNER</h2>
+              <p>Resumen operativo en tiempo real, contratos prioritarios y estado de subred.</p>
+            </div>
+            <div class="header-actions" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button class="cyber-btn cyan-outline" id="dash-btn-qa">VERIFICAR SISTEMA (QA)</button>
+              <button class="cyber-btn" data-jump="breach">INICIAR INTRUSIÓN BREACH</button>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="cyber-card">
+              <div class="card-tag">CONTRATO PRIORITARIO</div>
+              <div id="dash-active-contract"></div>
+            </div>
+
+            <div class="cyber-card">
+              <div class="card-tag">PROGRESO DE CARRERA</div>
+              <div class="kpi-grid">
+                <div class="kpi-item">
+                  <span class="kpi-num yellow" id="kpi-completed">0</span>
+                  <span class="kpi-lbl">Contratos Completados</span>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-num cyan" id="kpi-breaches">0</span>
+                  <span class="kpi-lbl">Intrusiones Exitosas</span>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-num green" id="kpi-implants">0</span>
+                  <span class="kpi-lbl">Implantes Instalados</span>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-num red" id="kpi-dossiers">15</span>
+                  <span class="kpi-lbl">Expedientes Clasificados</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="qa-report-card" class="cyber-card span-2 hidden">
+              <div class="card-tag" style="color:var(--cp-green)">REPORTE DE DIAGNÓSTICO Y PRUEBAS DE INTEGRIDAD (ETAPA 10)</div>
+              <div id="qa-report-body"></div>
+            </div>
+
+            <div class="cyber-card span-2">
+              <div class="card-tag">REGISTRO DE TELEMETRÍA Y ACTIVIDAD DEL SISTEMA</div>
+              <ul id="system-feed" class="activity-feed"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 02: TERMINAL -->
+        <section id="tab-terminal" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>02 // CONSOLA DE COMANDOS NET_SHELL</h2>
+              <p>Ejecuta comandos directos del sistema. Escribe <code>help</code> o <code>test</code> para diagnóstico.</p>
+            </div>
+            <div class="header-actions" style="display:flex;gap:0.45rem;">
+              <button id="btn-term-help" class="cyber-btn cyber-btn-sm">HELP</button>
+              <button id="btn-term-test" class="cyber-btn cyber-btn-sm cyan-outline">TEST QA</button>
+              <button id="btn-term-clear" class="cyber-btn cyber-btn-sm danger-outline">CLEAR</button>
+            </div>
+          </div>
+
+          <div class="terminal-container">
+            <div id="terminal-output" class="terminal-output"></div>
+            <form id="terminal-form" class="terminal-input-row" autocomplete="off">
+              <span class="prompt-prefix">root@nightcity:~#</span>
+              <input id="terminal-input" type="text" placeholder="Escribe un comando (ej. help, status, scan, breach, contracts, test)..." />
+              <button type="submit" class="cyber-btn cyber-btn-sm">EJECUTAR</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 03: CONTRACTS -->
+        <section id="tab-contracts" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>03 // RED DE FIXERS & CONTRATOS</h2>
+              <p>Cada contrato cuenta con su propio minijuego <strong>Breach Protocol</strong> calibrado al nivel del Fixer.</p>
+            </div>
+            <div class="filter-group" id="contract-filters">
+              <button class="filter-btn active" data-filter="all">TODOS</button>
+              <button class="filter-btn" data-filter="available">DISPONIBLES</button>
+              <button class="filter-btn" data-filter="active">EN CURSO</button>
+              <button class="filter-btn" data-filter="completed">COMPLETADOS</button>
+            </div>
+          </div>
+
+          <div id="contracts-grid" class="cards-grid"></div>
+        </section>
+
+        <!-- TAB 04: CYBERWARE -->
+        <section id="tab-cyberware" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>04 // CLÍNICA RIPPERDOC & CYBERWARE</h2>
+              <p>Adquiere e instala implantes para potenciar tus estadísticas y desbloquear ventajas en Breach Protocol.</p>
+            </div>
+            <div class="slot-filter-group" id="cyberware-filters">
+              <button class="filter-btn active" data-slot="all">TODOS</button>
+              <button class="filter-btn" data-slot="Cyberdeck">CYBERDECK</button>
+              <button class="filter-btn" data-slot="Corteza Frontal">CORTEZA</button>
+              <button class="filter-btn" data-slot="Ópticos">ÓPTICOS</button>
+              <button class="filter-btn" data-slot="Sistema Nervioso">NERVIOSO</button>
+              <button class="filter-btn" data-slot="Blindaje">BLINDAJE</button>
+            </div>
+          </div>
+
+          <div class="cyberware-bonus-banner" id="cyberware-bonus-banner"></div>
+          <div id="cyberware-grid" class="cards-grid"></div>
+        </section>
+
+        <!-- TAB 05: DATABASE -->
+        <section id="tab-database" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>05 // ARCHIVO CLASIFICADO DE NIGHT CITY</h2>
+              <p>Inteligencia filtrada sobre megacorporaciones, bandas, fixers, netrunners y protocolos ICE.</p>
+            </div>
+          </div>
+
+          <div class="db-toolbar">
+            <input id="db-search" type="search" class="cyber-search" placeholder="🔍 Buscar expediente por nombre, facción, amenaza o palabra clave..." />
+            <div class="filter-group" id="db-category-filters">
+              <button class="filter-btn active" data-cat="all">TODO</button>
+              <button class="filter-btn" data-cat="Corporaciones">CORPORACIONES</button>
+              <button class="filter-btn" data-cat="Bandas">BANDAS</button>
+              <button class="filter-btn" data-cat="Fixers">FIXERS</button>
+              <button class="filter-btn" data-cat="Netrunners">NETRUNNERS</button>
+              <button class="filter-btn" data-cat="Tecnología / ICE">TECH / ICE</button>
+            </div>
+          </div>
+
+          <div class="db-layout">
+            <div id="db-list" class="db-list"></div>
+            <aside id="db-detail" class="cyber-card db-detail-panel">
+              <div class="card-tag">VISOR DE EXPEDIENTE</div>
+              <p class="muted">Selecciona un archivo de la lista para desencriptar su contenido completo.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 06: TACTICAL SVG MAP -->
+        <section id="tab-map" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>06 // MAPA TÁCTICO VECTORIAL DE NIGHT CITY</h2>
+              <p>Haz clic en un distrito o nodo de misión para inspeccionar inteligencia territorial e iniciar intrusiones en sitio.</p>
+            </div>
+            <div class="filter-group" id="map-layer-toggles">
+              <button class="filter-btn active" data-layer="contracts">NODOS CONTRATO</button>
+              <button class="filter-btn active" data-layer="net">PUNTOS DE ACCESO NET</button>
+              <button class="filter-btn active" data-layer="labels">ETIQUETAS DISTRITO</button>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="svg-wrapper cyber-card">
+              <svg id="night-city-svg" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa vectorial táctico de Night City">
+                <defs>
+                  <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <!-- Background & Grid -->
+                <rect width="800" height="560" fill="#060911" />
+                <rect width="800" height="560" fill="url(#grid-pattern)" />
+
+                <!-- Coronado Bay Water -->
+                <path d="M 0,140 L 230,155 L 265,245 L 220,335 L 245,420 L 0,435 Z" fill="#071826" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1.5"/>
+                <text x="85" y="290" fill="#00f0ff" fill-opacity="0.35" font-family="Share Tech Mono, monospace" font-size="13" letter-spacing="3">BAHÍA DEL CORONADO</text>
+
+                <!-- District Polygons -->
+                <g id="map-districts">
+                  <polygon class="district-poly" data-district="watson"
+                    points="220,35 455,35 470,155 265,165 230,155" />
+                  <polygon class="district-poly" data-district="westbrook"
+                    points="470,155 695,120 715,285 480,275 455,205" />
+                  <polygon class="district-poly" data-district="city-center"
+                    points="265,165 455,155 480,275 275,285 245,225" />
+                  <polygon class="district-poly" data-district="heywood"
+                    points="275,285 455,275 465,395 255,405 225,340" />
+                  <polygon class="district-poly" data-district="santo-domingo"
+                    points="455,275 705,285 695,440 465,430" />
+                  <polygon class="district-poly" data-district="pacifica"
+                    points="175,405 395,405 385,525 150,515" />
+                  <polygon class="district-poly" data-district="badlands"
+                    points="455,35 775,35 775,525 385,525 395,430 695,440 715,285 695,120 470,155" />
+                </g>
+
+                <!-- Highway / Metro Arteries -->
+                <g stroke="#fcee0a" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 4" fill="none">
+                  <path d="M 330,90 L 365,220 L 360,340 L 290,465" />
+                  <path d="M 365,220 L 580,210 L 590,360" />
+                  <path d="M 455,95 L 580,210" />
+                </g>
+
+                <!-- Dynamic Net Access Points -->
+                <g id="map-net-nodes"></g>
+
+                <!-- Dynamic Contract Markers -->
+                <g id="map-contract-markers"></g>
+
+                <!-- District Labels -->
+                <g id="map-district-labels" font-family="Orbitron, sans-serif" font-size="11" font-weight="700" fill="#e2f1ff" text-anchor="middle" pointer-events="none">
+                  <text x="345" y="95">WATSON</text>
+                  <text x="585" y="195">WESTBROOK</text>
+                  <text x="365" y="225" fill="#fcee0a">CITY CENTER</text>
+                  <text x="355" y="345">HEYWOOD</text>
+                  <text x="580" y="365">SANTO DOMINGO</text>
+                  <text x="275" y="465">PACIFICA</text>
+                  <text x="725" y="490" fill="#ff6b6b">BADLANDS</text>
+                </g>
+              </svg>
+            </div>
+
+            <aside id="map-inspector" class="cyber-card map-inspector">
+              <div class="card-tag">TELEMETRÍA DE DISTRITO</div>
+              <div id="map-inspector-content"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 07: BREACH PROTOCOL -->
+        <section id="tab-breach" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>07 // PROTOCOLO DE INTRUSIÓN (BREACH PROTOCOL)</h2>
+              <p>Alterna entre <strong>FILA</strong> y <strong>COLUMNA</strong> para encadenar los códigos hexadecimales de cada Daemon antes de que expire el ICE.</p>
+            </div>
+            <div class="breach-controls">
+              <select id="breach-difficulty" class="cyber-select" aria-label="Nivel de seguridad ICE">
+                <option value="basic">ICE BÁSICO (5x5)</option>
+                <option value="corp" selected>ICE CORPORATIVO (5x5)</option>
+                <option value="blackwall">ICE BLACKWALL (6x6)</option>
+              </select>
+              <button id="btn-breach-reset" class="cyber-btn">NUEVA MATRIZ</button>
+            </div>
+          </div>
+
+          <div id="breach-linked-contract" class="linked-contract-bar hidden"></div>
+
+          <div class="breach-arena">
+            <!-- Left: Hex Matrix -->
+            <div class="cyber-card breach-matrix-card">
+              <div class="breach-status-strip">
+                <div>TIEMPO ICE: <span id="breach-timer" class="yellow">35.0s</span></div>
+                <div>EJE ACTIVO: <span id="breach-axis" class="cyan">FILA 1</span></div>
+                <div>ESTADO: <span id="breach-state-label" class="green">EN ESPERA</span></div>
+              </div>
+              <div class="matrix-scanner-wrap">
+                <div class="scanner-beam" aria-hidden="true"></div>
+                <div id="breach-matrix" class="breach-matrix" role="grid"></div>
+              </div>
+              <div class="breach-hint" id="breach-hint">
+                Selecciona cualquier nodo de la <strong>FILA 1</strong> iluminada para iniciar la intrusión.
+              </div>
+            </div>
+
+            <!-- Right: Buffer & Daemons -->
+            <div class="breach-side">
+              <div class="cyber-card">
+                <div class="card-tag">BÚFER DE SECUENCIA (<span id="buffer-count">0</span>/<span id="buffer-max">5</span>)</div>
+                <div id="breach-buffer" class="breach-buffer"></div>
+              </div>
+
+              <div class="cyber-card">
+                <div class="card-tag">DAEMONS OBJETIVO DISPONIBLES</div>
+                <div id="breach-daemons" class="daemon-list"></div>
+              </div>
+
+              <div id="breach-result-box" class="cyber-card breach-result hidden"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="data/database.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/hack.js"></script>
+  <script src="js/diagnostics.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
