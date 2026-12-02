@@ -7,6 +7,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Dependencias](https://img.shields.io/badge/dependencias-0-39FF14)
 
+**🔗 Demo en vivo:** [NIGHT-CITY-NETRUNNER](https://esausteven133-pixel.github.io/NIGHT-CITY-NETRUNNER/)
 
 ---
 
@@ -37,6 +38,8 @@ Además incluye efectos CRT, sonido sintetizado con Web Audio API y guardado aut
 2. Instala la extensión **Live Server**.
 3. Clic derecho sobre `index.html` → **Open with Live Server**.
 
+**Opción 3: en línea**
+Visita la [demo en vivo](https://esausteven133-pixel.github.io/NIGHT-CITY-NETRUNNER/).
 
 ---
 
